@@ -27,7 +27,7 @@ These points make GRPO a better match for GSM8K, where each math problem is long
 
 ## 3. Reward Design
 
-Given the time constraints I decided to adpot the reward functions Based on **UnslothAI**’s work (<https://docs.unsloth.ai/basics/reinforcement-learning-rl-guide/tutorial-train-your-own-reasoning-model-with-grpo>).
+Given the time constraints I decided to adopt the reward functions based on **UnslothAI**’s work (<https://docs.unsloth.ai/basics/reinforcement-learning-rl-guide/tutorial-train-your-own-reasoning-model-with-grpo>).
 
 These functions give smooth feedback. They score the final answer, the output format, and even “close” answers.
 
@@ -76,7 +76,7 @@ This helps spot imbalances or dead experts early.
 ## 6. How to Start Training
 
 ```bash
-pip install -r requirements.txt # install dependenies
+pip install -r requirements.txt # install dependencies
 ```
 
 ```bash
@@ -89,18 +89,18 @@ python main.py  # uses settings in config.py
 
 ### Wandb Logs
 - Key metrics and logs are available in the [Wandb report](https://api.wandb.ai/links/bouabda-yassin-looksgoodai-technologies/9fvpgd49)
-- All metrics can be accessed in the Wandb dashboard during the interview
+- Full training curves (rewards, routing entropy, expert usage) are in the Wandb dashboard
 
 ### Test Model
-- I added a notebook for quick test
-- I run an eval on 100 sample from GSM8K available in the "evaluation_metrics/" folder
+- `test.ipynb`: quick inference test
+- Evaluated on 100 GSM8K test samples with DeepEval: **52% accuracy** (see `evaluation_results/`)
 ### Model Card
 The model is published on HuggingFace: [yassine-boua/olmo-gsm8k-finetuned](https://huggingface.co/yassine-boua/olmo-gsm8k-finetuned)
 
 
-## 8. Imporvement 
-- Run multiple expirements with different configuration (num_generations, learning rate, etc.)
+## 8. Next Steps
+- Run multiple experiments with different configuration (num_generations, learning rate, etc.)
 - Train for more steps 
-- Imporve the reward functions
-- **Test finetuned model and base model on GSM8K** and compare results (sadly  Idind't have time to evaluate on the whole dataset)
+- Improve the reward functions
+- **Test finetuned model and base model on GSM8K** and compare results on the full test set
 
